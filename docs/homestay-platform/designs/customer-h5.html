@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>途栖 · 房客端 H5 原型</title>
+<style>
+  :root {
+    --tq-primary: #FF6A3D;
+    --tq-primary-deep: #E85333;
+    --tq-grad: linear-gradient(135deg, #FF8A5A 0%, #FF5A6E 100%);
+    --tq-success: #22C55E;
+    --tq-warning: #F59E0B;
+    --tq-danger: #EF4444;
+    --tq-text: #1F2430;
+    --tq-sub: #8A909C;
+    --tq-line: #EEF0F6;
+    --tq-bg: #F4F5F7;
+    --tq-card: #FFFFFF;
+    --tq-radius: 14px;
+    --tq-shadow: 0 6px 20px rgba(31,36,48,0.06);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: #e9ebf0; color: var(--tq-text);
+    padding: 32px; -webkit-font-smoothing: antialiased;
+  }
+  h1.page-title { font-size: 22px; margin-bottom: 6px; }
+  p.page-desc { color: #6b7280; margin-bottom: 24px; font-size: 14px; }
+  .screens { display: flex; gap: 28px; flex-wrap: wrap; }
+  .phone {
+    width: 340px; background: var(--tq-bg); border-radius: 30px;
+    box-shadow: 0 18px 50px rgba(31,36,48,0.18); overflow: hidden;
+    border: 8px solid #1f2430; position: relative; height: 720px;
+    display: flex; flex-direction: column;
+  }
+  .phone__label {
+    position: absolute; top: -26px; left: 6px; font-size: 12px;
+    color: #6b7280; font-weight: 600;
+  }
+  .statusbar { height: 20px; }
+  .scroll { flex: 1; overflow-y: auto; }
+  /* 头部 */
+  .hero {
+    background: var(--tq-grad); color: #fff;
+    padding: 20px 16px 40px; border-radius: 0 0 22px 22px;
+  }
+  .hero__brand { display:flex; align-items:center; gap:8px; font-weight:800; font-size:20px; }
+  .hero__mark { width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.22);
+    display:flex;align-items:center;justify-content:center;font-size:17px; }
+  .hero__slogan { font-size:12.5px; opacity:.92; margin:8px 0 14px; }
+  .searchbar {
+    background: rgba(255,255,255,.96); border-radius: 999px; height: 42px;
+    display:flex; align-items:center; padding:0 16px; color:#b6bbc5; font-size:14px; gap:8px;
+  }
+  /* 频道入口 */
+  .channels {
+    margin:-24px 12px 6px; padding:16px 6px 14px; background:#fff;
+    border-radius:16px; box-shadow:var(--tq-shadow);
+    display:flex; justify-content:space-around;
+  }
+  .channel { display:flex; flex-direction:column; align-items:center; gap:7px; }
+  .channel__ico { width:46px;height:46px;border-radius:14px;display:flex;
+    align-items:center;justify-content:center;font-size:22px; }
+  .channel__label { font-size:12px; color:#4a5060; }
+  .body { padding: 10px 12px 20px; }
+  .sec-title { font-size:15px; font-weight:800; margin:10px 4px 12px; display:flex; align-items:center; gap:6px;}
+  /* 攻略 feed 卡 */
+  .feed { background:#fff; border-radius:var(--tq-radius); box-shadow:var(--tq-shadow);
+    overflow:hidden; margin-bottom:14px; }
+  .feed__cover { height:120px; display:flex; align-items:center; justify-content:center; font-size:70px; }
+  /* 关联房源改为正文内的独立标签，不再压在封面图上 */
+  .linked-chip { display:inline-flex; align-items:center; gap:5px; margin-top:10px;
+    font-size:12px; font-weight:600; color:var(--tq-primary-deep); background:#FFF1EA;
+    padding:5px 11px; border-radius:8px; max-width:100%;
+    overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .feed__body { padding:12px 14px 14px; }
+  .feed__title { font-size:16px; font-weight:700; line-height:1.45; }
+  .feed__sum { margin-top:6px; font-size:13px; color:var(--tq-sub); line-height:1.6; }
+  .feed__meta { margin-top:12px; display:flex; align-items:center; justify-content:space-between;
+    font-size:12px; color:#9aa0ad; }
+  .feed__src { display:flex; align-items:center; gap:6px; }
+  .avatar { width:22px;height:22px;border-radius:50%;background:var(--tq-grad);color:#fff;
+    font-size:12px;font-weight:600;display:flex;align-items:center;justify-content:center; }
+  /* 房源卡（列表） */
+  .topbar { position:sticky; top:0; background:#fff; padding:12px; box-shadow:0 2px 10px rgba(31,36,48,.05); z-index:5;}
+  .filter-tabs { display:flex; gap:8px; overflow-x:auto; padding-top:10px; }
+  .ftab { flex-shrink:0; padding:6px 15px; border-radius:999px; font-size:13px; color:#6b7280; background:var(--tq-bg); }
+  .ftab.on { color:#fff; font-weight:600; background:var(--tq-grad); }
+  .listing {
+    background:#fff; border-radius:var(--tq-radius); box-shadow:var(--tq-shadow);
+    overflow:hidden; margin-bottom:14px;
+  }
+  .listing__cover { height:140px; display:flex; align-items:center; justify-content:center;
+    font-size:74px; position:relative; }
+  .listing__tag { position:absolute; top:10px; left:10px; font-size:10px; font-weight:700; color:#fff;
+    background:var(--tq-primary); padding:3px 8px; border-radius:6px; }
+  .listing__info { padding:12px 14px 14px; }
+  .listing__title { font-size:15.5px; font-weight:700; }
+  .listing__loc { font-size:12.5px; color:var(--tq-sub); margin-top:6px; display:flex; gap:8px; align-items:center; }
+  .listing__bottom { margin-top:10px; display:flex; align-items:baseline; justify-content:space-between; }
+  .price { color:var(--tq-primary-deep); font-weight:800; font-size:19px; }
+  .price small { font-size:12px; font-weight:500; color:var(--tq-sub); }
+  .stars { color:#F5A524; font-size:12.5px; font-weight:700; }
+  /* 详情 */
+  .detail-hero { height:210px; display:flex; align-items:center; justify-content:center; font-size:80px; }
+  .detail-body { background:#fff; padding:18px 16px; }
+  .detail-title { font-size:20px; font-weight:800; line-height:1.4; }
+  .chip-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:12px; }
+  .chip { font-size:12px; color:#4a5060; background:var(--tq-bg); padding:5px 12px; border-radius:999px; }
+  .date-box { display:flex; gap:12px; margin-top:18px; }
+  .date-cell { flex:1; border:1px solid var(--tq-line); border-radius:12px; padding:12px 14px; }
+  .date-cell__lb { font-size:11px; color:var(--tq-sub); }
+  .date-cell__v { font-size:15px; font-weight:700; margin-top:4px; }
+  .actionbar { position:sticky; bottom:0; background:#fff; border-top:1px solid var(--tq-line);
+    padding:12px 16px; display:flex; align-items:center; gap:14px; box-shadow:0 -4px 16px rgba(31,36,48,.06);}
+  .actionbar__price { display:flex; flex-direction:column; }
+  .actionbar__lb { font-size:11px; color:var(--tq-sub); }
+  .btn-primary { flex:1; background:var(--tq-grad); color:#fff; border:none; border-radius:12px;
+    height:46px; font-size:16px; font-weight:700; box-shadow:0 6px 16px rgba(255,90,110,.35); }
+  /* 我的订单 */
+  .booking { background:#fff; border-radius:var(--tq-radius); box-shadow:var(--tq-shadow);
+    padding:14px; margin-bottom:12px; }
+  .booking__top { display:flex; gap:12px; align-items:flex-start; }
+  .booking__cover { width:64px;height:64px;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:34px; }
+  .booking__mid { flex:1; min-width:0; }
+  .booking__title { font-size:15px; font-weight:700; }
+  .booking__date { font-size:12.5px; color:var(--tq-sub); margin-top:6px; }
+  .status { font-size:11px; font-weight:700; padding:3px 9px; border-radius:999px;
+    align-self:flex-start; flex-shrink:0; white-space:nowrap; line-height:1.6; }
+  .status--warn { color:#B45309; background:#FEF3C7; }
+  .status--ok { color:#15803D; background:#DCFCE7; }
+  .status--done { color:#3730A3; background:#E0E7FF; }
+  .booking__foot { display:flex; justify-content:space-between; align-items:center; margin-top:12px; padding-top:12px; border-top:1px solid var(--tq-line); }
+  .tabbar { display:flex; background:#fff; border-top:1px solid var(--tq-line); }
+  .tabitem { flex:1; text-align:center; padding:8px 0 10px; font-size:11px; color:#9aa0ad; }
+  .tabitem.on { color:var(--tq-primary); }
+  .tabitem__ico { font-size:20px; display:block; }
+</style>
+</head>
+<body>
+  <h1 class="page-title">途栖 · 房客端 H5（antd-mobile）</h1>
+  <p class="page-desc">暖珊瑚主色 · 移动灰底承托白卡 · 四个核心屏：发现首页 / 房源列表 / 房源详情预订 / 我的订单</p>
+
+  <div class="screens">
+
+    <!-- 屏1：发现首页 -->
+    <div class="phone">
+      <span class="phone__label">① 发现首页 /discover</span>
+      <div class="statusbar"></div>
+      <div class="scroll">
+        <div class="hero">
+          <div class="hero__brand"><span class="hero__mark">🏡</span>途栖</div>
+          <div class="hero__slogan">找一处，住成家 · 精选目的地与旅途灵感</div>
+          <div class="searchbar">🔍 去哪儿 · 找一处心仪的住处</div>
+        </div>
+        <div class="channels">
+          <div class="channel"><span class="channel__ico" style="background:#E7F3FF">🌊</span><span class="channel__label">海边</span></div>
+          <div class="channel"><span class="channel__ico" style="background:#EAF7EC">⛰️</span><span class="channel__label">山野</span></div>
+          <div class="channel"><span class="channel__ico" style="background:#FFF1EA">🏙️</span><span class="channel__label">城市</span></div>
+          <div class="channel"><span class="channel__ico" style="background:#F1ECFF">👨‍👩‍👧</span><span class="channel__label">亲子</span></div>
+        </div>
+        <div class="body">
+          <div class="sec-title">✨ 旅途灵感</div>
+          <div class="feed">
+            <div class="feed__cover" style="background:radial-gradient(circle at 50% 44%, rgba(255,255,255,.55), transparent 62%), linear-gradient(135deg,#FFCDB8,#FFC6D6)">🌅</div>
+            <div class="feed__body">
+              <div class="feed__title">大理洱海｜住进一间面朝海的房子</div>
+              <div class="feed__sum">从苍山到洱海，挑一间推窗即景的民宿，看日出日落，慢下来住几天。</div>
+              <div class="linked-chip">🏡 关联房源 · 洱海全景海景房</div>
+              <div class="feed__meta">
+                <div class="feed__src"><span class="avatar">栖</span><span>途栖旅居</span><span>·</span><span>06-20</span></div>
+                <div>👁 1.2万 ›</div>
+              </div>
+            </div>
+          </div>
+          <div class="feed">
+            <div class="feed__cover" style="background:radial-gradient(circle at 50% 44%, rgba(255,255,255,.55), transparent 62%), linear-gradient(135deg,#C9DEFF,#D6CCFF)">🏞️</div>
+            <div class="feed__body">
+              <div class="feed__title">莫干山避暑｜藏在竹海里的小院</div>
+              <div class="feed__sum">离城不远的山间民宿，清晨鸟鸣、午后竹荫，适合周末逃离城市。</div>
+              <div class="linked-chip">🏡 关联房源 · 莫干山竹林小院</div>
+              <div class="feed__meta">
+                <div class="feed__src"><span class="avatar">山</span><span>山野研究所</span><span>·</span><span>06-19</span></div>
+                <div>👁 8620 ›</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tabitem on"><span class="tabitem__ico">🧭</span>发现</div>
+        <div class="tabitem"><span class="tabitem__ico">🔍</span>找房</div>
+        <div class="tabitem"><span class="tabitem__ico">📋</span>订单</div>
+        <div class="tabitem"><span class="tabitem__ico">👤</span>我的</div>
+      </div>
+    </div>
+
+    <!-- 屏2：房源列表 -->
+    <div class="phone">
+      <span class="phone__label">② 房源列表 /listings</span>
+      <div class="statusbar"></div>
+      <div class="scroll">
+        <div class="topbar">
+          <div class="searchbar" style="background:#f5f6f8; color:#b6bbc5;">🔍 搜目的地 / 房源名</div>
+          <div class="filter-tabs">
+            <span class="ftab on">全部</span>
+            <span class="ftab">整套</span>
+            <span class="ftab">独立房间</span>
+            <span class="ftab">海景</span>
+            <span class="ftab">亲子</span>
+          </div>
+        </div>
+        <div class="body">
+          <div class="listing">
+            <div class="listing__cover" style="background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.5), transparent 62%), linear-gradient(135deg,#FFD3C2,#FFCAD9)">🏖️
+              <span class="listing__tag">海景</span>
+            </div>
+            <div class="listing__info">
+              <div class="listing__title">洱海全景海景房 · 整套</div>
+              <div class="listing__loc">📍 大理 · 才村码头 <span>·</span> 2室1厅 · 可住4人</div>
+              <div class="listing__bottom">
+                <span class="stars">★ 4.9 <span style="color:#b6bbc5;font-weight:500">(128)</span></span>
+                <span class="price">¥688<small>/晚</small></span>
+              </div>
+            </div>
+          </div>
+          <div class="listing">
+            <div class="listing__cover" style="background:radial-gradient(circle at 50% 46%, rgba(255,255,255,.5), transparent 62%), linear-gradient(135deg,#CFEBD3,#CFE6FF)">🎋</div>
+            <div class="listing__info">
+              <div class="listing__title">莫干山竹林小院 · 独栋</div>
+              <div class="listing__loc">📍 湖州 · 莫干山镇 <span>·</span> 3室 · 可住6人</div>
+              <div class="listing__bottom">
+                <span class="stars">★ 4.8 <span style="color:#b6bbc5;font-weight:500">(96)</span></span>
+                <span class="price">¥1280<small>/晚</small></span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 屏3：房源详情 + 预订 -->
+    <div class="phone">
+      <span class="phone__label">③ 房源详情预订 /listings/:id</span>
+      <div class="statusbar"></div>
+      <div class="scroll">
+        <div class="detail-hero" style="background:radial-gradient(circle at 50% 44%, rgba(255,255,255,.5), transparent 60%), linear-gradient(135deg,#FFD3C2,#FFCAD9)">🏖️</div>
+        <div class="detail-body">
+          <div class="detail-title">洱海全景海景房 · 整套</div>
+          <div class="listing__loc" style="margin-top:10px;">📍 大理 · 才村码头 <span class="stars" style="margin-left:6px;">★ 4.9</span></div>
+          <div class="chip-row">
+            <span class="chip">🛏 2室1厅</span>
+            <span class="chip">👥 可住4人</span>
+            <span class="chip">📶 免费WiFi</span>
+            <span class="chip">🚗 免费停车</span>
+            <span class="chip">🌅 海景阳台</span>
+          </div>
+          <div class="date-box">
+            <div class="date-cell"><div class="date-cell__lb">入住</div><div class="date-cell__v">07-12 周六</div></div>
+            <div class="date-cell"><div class="date-cell__lb">退房</div><div class="date-cell__v">07-14 周一</div></div>
+          </div>
+          <p style="margin-top:16px; font-size:14px; line-height:1.8; color:#4a5060;">
+            推窗即是洱海全景，独立海景阳台，步行3分钟到才村码头。房东提供接机与骑行路线推荐。
+          </p>
+        </div>
+      </div>
+      <div class="actionbar">
+        <div class="actionbar__price">
+          <span class="actionbar__lb">2 晚 · 合计</span>
+          <span class="price">¥1376</span>
+        </div>
+        <button class="btn-primary">立即预订</button>
+      </div>
+    </div>
+
+    <!-- 屏4：我的订单 -->
+    <div class="phone">
+      <span class="phone__label">④ 我的订单 /bookings</span>
+      <div class="statusbar"></div>
+      <div class="scroll">
+        <div class="hero" style="padding-bottom:22px;">
+          <div class="hero__brand" style="font-size:18px;"><span class="hero__mark">📋</span>我的预订</div>
+          <div class="hero__slogan">追踪你的每一段旅程</div>
+        </div>
+        <div class="body">
+          <div class="booking">
+            <div class="booking__top">
+              <div class="booking__cover" style="background:linear-gradient(135deg,#FFE7DE,#FFDCE6)">🏖️</div>
+              <div class="booking__mid">
+                <div class="booking__title">洱海全景海景房 · 整套</div>
+                <div class="booking__date">📅 07-12 至 07-14 · 2晚</div>
+              </div>
+              <span class="status status--warn">待确认</span>
+            </div>
+            <div class="booking__foot">
+              <span style="font-size:12px;color:#9aa0ad;">订单号 202607120001</span>
+              <span class="price">¥1376</span>
+            </div>
+          </div>
+          <div class="booking">
+            <div class="booking__top">
+              <div class="booking__cover" style="background:linear-gradient(135deg,#EAF7EC,#E7F3FF)">🎋</div>
+              <div class="booking__mid">
+                <div class="booking__title">莫干山竹林小院 · 独栋</div>
+                <div class="booking__date">📅 06-28 至 06-30 · 2晚</div>
+              </div>
+              <span class="status status--ok">待入住</span>
+            </div>
+            <div class="booking__foot">
+              <span style="font-size:12px;color:#9aa0ad;">订单号 202606280003</span>
+              <span class="price">¥2560</span>
+            </div>
+          </div>
+          <div class="booking">
+            <div class="booking__top">
+              <div class="booking__cover" style="background:linear-gradient(135deg,#FFF0E6,#FFE0E0)">🏡</div>
+              <div class="booking__mid">
+                <div class="booking__title">西湖边法式复古公寓</div>
+                <div class="booking__date">📅 06-10 至 06-12 · 2晚</div>
+              </div>
+              <span class="status status--done">已完成</span>
+            </div>
+            <div class="booking__foot">
+              <span style="font-size:12px;color:#9aa0ad;">订单号 202606100005</span>
+              <span class="price">¥1580</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="tabbar">
+        <div class="tabitem"><span class="tabitem__ico">🧭</span>发现</div>
+        <div class="tabitem"><span class="tabitem__ico">🔍</span>找房</div>
+        <div class="tabitem on"><span class="tabitem__ico">📋</span>订单</div>
+        <div class="tabitem"><span class="tabitem__ico">👤</span>我的</div>
+      </div>
+    </div>
+
+  </div>
+</body>
+</html>

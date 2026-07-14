@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>途栖 · 房东中心 PC 原型</title>
+<style>
+  :root {
+    --tq-primary: #FF6A3D;
+    --tq-primary-deep: #E85333;
+    --tq-grad: linear-gradient(135deg, #FF8A5A 0%, #FF5A6E 100%);
+    --tq-text: #1F2430;
+    --tq-sub: #5b6172;
+    --tq-line: #eef0f6;
+    --tq-bg: #F5F6FA;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#dfe2ea; color:var(--tq-text); padding:28px; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .desc { color:#6b7280; font-size:14px; margin-bottom:22px; }
+  .app { display:flex; height:760px; background:var(--tq-bg); border-radius:14px; overflow:hidden; box-shadow:0 18px 50px rgba(31,36,48,.18); }
+  /* 浅色侧栏（房东端） */
+  .sider { width:220px; background:#fff; border-right:1px solid var(--tq-line); flex-shrink:0; }
+  .brand { height:60px; display:flex; align-items:center; gap:10px; padding:0 20px; font-weight:700; font-size:16px; }
+  .brand__mark { width:32px;height:32px;border-radius:9px;background:var(--tq-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px; }
+  .brand__sub { font-size:11px; color:#9aa0ad; font-weight:500; }
+  .menu { padding:10px; }
+  .menu__item { display:flex; align-items:center; gap:10px; height:44px; padding:0 14px; border-radius:10px; color:var(--tq-sub); font-size:14px; margin-bottom:4px; }
+  .menu__item.on { color:var(--tq-primary-deep); background:rgba(255,106,61,.10); font-weight:600; }
+  .main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .header { height:60px; background:#fff; border-bottom:1px solid var(--tq-line); display:flex; align-items:center; justify-content:space-between; padding:0 24px; }
+  .header__title { font-size:16px; font-weight:600; }
+  .header__user { display:flex; align-items:center; gap:8px; font-size:14px; }
+  .uavatar { width:32px;height:32px;border-radius:50%;background:var(--tq-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600; }
+  .content { flex:1; padding:24px; overflow-y:auto; }
+  .toolbar { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px; }
+  .toolbar h2 { font-size:20px; }
+  .toolbar p { color:#8a90a2; font-size:13px; margin-top:6px; }
+  .btn { background:var(--tq-primary); color:#fff; border:none; padding:9px 16px; border-radius:8px; font-size:14px; font-weight:500; box-shadow:0 6px 16px rgba(255,106,61,.24); }
+  .card { background:#fff; border-radius:14px; padding:8px 0; box-shadow:0 6px 20px rgba(31,36,48,.05); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; padding:14px 20px; background:#f7f8fc; color:var(--tq-sub); font-weight:600; font-size:13px; }
+  td { padding:14px 20px; border-top:1px solid #f2f4f9; }
+  .cell-name { display:flex; align-items:center; gap:10px; }
+  .cell-emoji { font-size:22px; }
+  .tag { font-size:12px; padding:2px 10px; border-radius:6px; font-weight:600; }
+  .tag--ok { color:#15803D; background:#DCFCE7; }
+  .tag--off { color:#6b7280; background:#f1f2f5; }
+  .tag--warn { color:#B45309; background:#FEF3C7; }
+  .tag--info { color:#3730A3; background:#E0E7FF; }
+  .price { color:var(--tq-primary-deep); font-weight:700; }
+  .link { color:var(--tq-primary-deep); font-weight:500; }
+  .stat-row { display:flex; gap:16px; margin-bottom:20px; }
+  .stat { flex:1; background:#fff; border-radius:14px; padding:18px 20px; box-shadow:0 6px 20px rgba(31,36,48,.05); }
+  .stat__lb { font-size:13px; color:#8a90a2; }
+  .stat__num { font-size:28px; font-weight:800; margin-top:8px; }
+</style>
+</head>
+<body>
+  <h1>途栖 · 房东中心（PC / antd）</h1>
+  <p class="desc">统一暖珊瑚主色 + 中性稳重底 · 浅色侧栏 · 房源管理 & 预订管理</p>
+
+  <div class="app">
+    <div class="sider">
+      <div class="brand">
+        <span class="brand__mark">🏡</span>
+        <div>途栖<div class="brand__sub">房东中心</div></div>
+      </div>
+      <div class="menu">
+        <div class="menu__item on">🏠 房源管理</div>
+        <div class="menu__item">📋 预订管理</div>
+        <div class="menu__item">📊 经营概览 <span style="font-size:10px;color:#c2c6cf;margin-left:auto;">P2</span></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="header">
+        <div class="header__title">房源管理</div>
+        <div class="header__user"><span class="uavatar">林</span>林悦 ▾</div>
+      </div>
+      <div class="content">
+        <div class="stat-row">
+          <div class="stat"><div class="stat__lb">在架房源</div><div class="stat__num">6</div></div>
+          <div class="stat"><div class="stat__lb">本月预订</div><div class="stat__num">23</div></div>
+          <div class="stat"><div class="stat__lb">待确认</div><div class="stat__num" style="color:var(--tq-primary-deep)">3</div></div>
+        </div>
+        <div class="toolbar">
+          <div>
+            <h2>房源管理</h2>
+            <p>管理民宿房源与上下架状态，共 6 套房源</p>
+          </div>
+          <button class="btn">＋ 新增房源</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>房源</th><th>城市</th><th>房型</th><th>每晚价</th><th>房态</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cell-name"><span class="cell-emoji">🏖️</span>洱海全景海景房</span></td>
+                <td>大理</td><td>整套 · 2室1厅</td><td class="price">¥688</td>
+                <td><span class="tag tag--ok">在架</span></td><td><span class="link">下架</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-name"><span class="cell-emoji">🎋</span>莫干山竹林小院</span></td>
+                <td>湖州</td><td>独栋 · 3室</td><td class="price">¥1280</td>
+                <td><span class="tag tag--ok">在架</span></td><td><span class="link">下架</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-name"><span class="cell-emoji">🏡</span>西湖边法式复古公寓</span></td>
+                <td>杭州</td><td>整套 · 1室</td><td class="price">¥790</td>
+                <td><span class="tag tag--ok">在架</span></td><td><span class="link">下架</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-name"><span class="cell-emoji">⛰️</span>终南山观星木屋</span></td>
+                <td>西安</td><td>独栋 · 2室</td><td class="price">¥560</td>
+                <td><span class="tag tag--off">已下架</span></td><td><span class="link">上架</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="toolbar" style="margin-top:32px;">
+          <div>
+            <h2>预订管理</h2>
+            <p>处理房客预订与订单流转</p>
+          </div>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>订单号</th><th>房源</th><th>房客</th><th>入住-退房</th><th>金额</th><th>状态</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>202607120001</td><td>洱海全景海景房</td><td>张三</td>
+                <td>07-12 → 07-14</td><td class="price">¥1376</td>
+                <td><span class="tag tag--warn">待确认</span></td><td><span class="link">确认接单</span></td>
+              </tr>
+              <tr>
+                <td>202606280003</td><td>莫干山竹林小院</td><td>林悦</td>
+                <td>06-28 → 06-30</td><td class="price">¥2560</td>
+                <td><span class="tag tag--info">待入住</span></td><td><span class="link">标记完成</span></td>
+              </tr>
+              <tr>
+                <td>202606100005</td><td>西湖边法式复古公寓</td><td>王五</td>
+                <td>06-10 → 06-12</td><td class="price">¥1580</td>
+                <td><span class="tag tag--off">已完成</span></td><td style="color:#c2c6cf;">—</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

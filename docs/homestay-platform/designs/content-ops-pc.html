@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>途栖 · 内容中台 PC 原型</title>
+<style>
+  :root {
+    --tq-primary: #FF6A3D;
+    --tq-primary-deep: #E85333;
+    --tq-grad: linear-gradient(135deg, #FF8A5A 0%, #FF5A6E 100%);
+    --tq-text: #1F2430;
+    --tq-line: #eef0f6;
+    --tq-bg: #F5F6FA;
+    /* 白色侧栏：与房东端一致的设计系统，靠子名与菜单区分角色，不靠侧栏底色 */
+    --sider: #ffffff;
+    --sider-text: #5b6172;
+    --sider-line: #eef0f6;
+  }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  body { font-family:-apple-system,"PingFang SC","Microsoft YaHei",sans-serif; background:#dfe2ea; color:var(--tq-text); padding:28px; }
+  h1 { font-size:22px; margin-bottom:6px; }
+  .desc { color:#6b7280; font-size:14px; margin-bottom:22px; }
+  .app { display:flex; height:680px; background:var(--tq-bg); border-radius:14px; overflow:hidden; box-shadow:0 18px 50px rgba(31,36,48,.18); }
+  /* 深色暖炭侧栏（运营端），与房东端浅色侧栏区分角色，但共享主色 */
+  .sider { width:220px; background:var(--sider); flex-shrink:0; border-right:1px solid var(--sider-line); }
+  .brand { height:60px; display:flex; align-items:center; gap:10px; padding:0 20px; font-weight:700; font-size:16px; color:var(--tq-text); }
+  .brand__mark { width:32px;height:32px;border-radius:9px;background:var(--tq-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:17px; }
+  .brand__sub { font-size:11px; color:#9aa0ad; font-weight:500; }
+  .menu { padding:14px 12px; }
+  .menu__item { display:flex; align-items:center; gap:10px; height:44px; padding:0 14px; border-radius:10px; color:var(--sider-text); font-size:14px; margin-bottom:6px; }
+  .menu__item.on { color:var(--tq-primary-deep); background:rgba(255,106,61,.10); font-weight:600; }
+  .main { flex:1; display:flex; flex-direction:column; min-width:0; }
+  .header { height:60px; background:#fff; border-bottom:1px solid var(--tq-line); display:flex; align-items:center; justify-content:space-between; padding:0 24px; }
+  .header__title { font-size:16px; font-weight:600; }
+  .header__user { display:flex; align-items:center; gap:8px; font-size:14px; }
+  .uavatar { width:32px;height:32px;border-radius:50%;background:var(--tq-grad);color:#fff;display:flex;align-items:center;justify-content:center;font-size:13px;font-weight:600; }
+  .content { flex:1; padding:24px; overflow-y:auto; }
+  .toolbar { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:20px; }
+  .toolbar h2 { font-size:20px; }
+  .toolbar p { color:#8a97a0; font-size:13px; margin-top:6px; }
+  .btn { background:var(--tq-primary); color:#fff; border:none; padding:9px 16px; border-radius:8px; font-size:14px; font-weight:500; box-shadow:0 6px 16px rgba(255,106,61,.24); }
+  .card { background:#fff; border-radius:14px; padding:8px 0; box-shadow:0 6px 20px rgba(31,36,48,.05); }
+  table { width:100%; border-collapse:collapse; font-size:14px; }
+  th { text-align:left; padding:14px 20px; background:#f5f8fd; color:#5b6172; font-weight:600; font-size:13px; }
+  td { padding:14px 20px; border-top:1px solid #f2f4f9; }
+  .cell-name { display:flex; align-items:center; gap:10px; }
+  .cell-emoji { font-size:22px; }
+  .tag { font-size:12px; padding:2px 10px; border-radius:6px; font-weight:600; }
+  .tag--pub { color:#15803D; background:#DCFCE7; }
+  .tag--draft { color:#6b7280; background:#f1f2f5; }
+  .tag--off { color:#B45309; background:#FEF3C7; }
+  .tag--link { color:#3730A3; background:#E0E7FF; }
+  .link { color:var(--tq-primary-deep); font-weight:500; }
+  .link--muted { color:#c2c6cf; }
+</style>
+</head>
+<body>
+  <h1>途栖 · 内容中台（PC / antd）</h1>
+  <p class="desc">与房东端一致的白色侧栏（统一设计系统，靠子名与菜单区分角色）· 目的地攻略内容管理，发布后投放到房客端</p>
+
+  <div class="app">
+    <div class="sider">
+      <div class="brand">
+        <span class="brand__mark">🏡</span>
+        <div>途栖<div class="brand__sub">内容中台</div></div>
+      </div>
+      <div class="menu">
+        <div class="menu__item on">📝 内容管理</div>
+        <div class="menu__item">🎯 频道配置 <span style="font-size:10px;color:#c2c6cf;margin-left:auto;">P2</span></div>
+      </div>
+    </div>
+    <div class="main">
+      <div class="header">
+        <div class="header__title">内容管理</div>
+        <div class="header__user"><span class="uavatar">运</span>运营小编 ▾</div>
+      </div>
+      <div class="content">
+        <div class="toolbar">
+          <div>
+            <h2>内容管理</h2>
+            <p>组织、发布并追踪目的地攻略，共 7 篇内容</p>
+          </div>
+          <button class="btn">＋ 新建内容</button>
+        </div>
+        <div class="card">
+          <table>
+            <thead>
+              <tr><th>标题</th><th>作者</th><th>关联房源</th><th>状态</th><th>浏览量</th><th>创建时间</th><th>操作</th></tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="cell-name"><span class="cell-emoji">🌅</span>大理洱海｜住进一间面朝海的房子</span></td>
+                <td>途栖旅居</td>
+                <td><span class="tag tag--link">洱海全景海景房</span></td>
+                <td><span class="tag tag--pub">已发布</span></td>
+                <td>12840</td><td>2026-06-20</td>
+                <td><span class="link--muted">发布</span> · <span class="link">下线</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-name"><span class="cell-emoji">🏞️</span>莫干山避暑｜藏在竹海里的小院</span></td>
+                <td>山野研究所</td>
+                <td><span class="tag tag--link">莫干山竹林小院</span></td>
+                <td><span class="tag tag--pub">已发布</span></td>
+                <td>8620</td><td>2026-06-19</td>
+                <td><span class="link--muted">发布</span> · <span class="link">下线</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-name"><span class="cell-emoji">📝</span>新房东入驻指引（草稿）</span></td>
+                <td>途栖学院</td>
+                <td style="color:#c2c6cf;">—</td>
+                <td><span class="tag tag--draft">草稿</span></td>
+                <td>0</td><td>2026-06-25</td>
+                <td><span class="link">发布</span> · <span class="link--muted">下线</span></td>
+              </tr>
+              <tr>
+                <td><span class="cell-name"><span class="cell-emoji">🏙️</span>已过期的城市漫游活动</span></td>
+                <td>活动中心</td>
+                <td style="color:#c2c6cf;">—</td>
+                <td><span class="tag tag--off">已下线</span></td>
+                <td>2100</td><td>2026-05-30</td>
+                <td><span class="link">发布</span> · <span class="link--muted">下线</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

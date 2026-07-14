@@ -1,0 +1,9 @@
+{
+  "extends": "../../tsconfig.base.json",
+  "compilerOptions": {
+    "types": ["react", "react-dom", "vite/client"],
+    "noEmit": true,
+    "baseUrl": "."
+  },
+  "include": ["src", "vite.config.ts"]
+}

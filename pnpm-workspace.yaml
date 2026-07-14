@@ -1,0 +1,32 @@
+packages:
+  - apps/*
+  - shared
+  - mock-server
+
+# 统一管理公共依赖版本，各包通过 `catalog:` 引用，版本只维护一处
+catalog:
+  # React 运行时
+  react: ^18.3.1
+  react-dom: ^18.3.1
+  "@types/react": ^18.3.12
+  "@types/react-dom": ^18.3.1
+  # 路由 / 数据 / 状态
+  react-router-dom: ^6.28.0
+  "@tanstack/react-query": ^5.62.0
+  zustand: ^5.0.2
+  # 网络 / 工具
+  axios: ^1.7.9
+  dayjs: ^1.11.13
+  # UI 库（PC / H5 各一套）
+  antd: ^5.22.0
+  antd-mobile: ^5.39.0
+  # 开发期接口 mock
+  msw: ^2.6.0
+  # 共享 mock 服务
+  express: ^4.21.2
+  "@mswjs/http-middleware": ^0.10.2
+  "@types/express": ^4.17.21
+  tsx: ^4.19.2
+  # 构建工具
+  vite: ^6.0.3
+  "@vitejs/plugin-react": ^4.3.4

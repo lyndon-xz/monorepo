@@ -1,0 +1,56 @@
+{
+  "name": "monorepo",
+  "version": "1.0.1",
+  "private": true,
+  "description": "基于 pnpm 的多端平台 monorepo：对商(PC)、内容运营(PC)、对客(H5) 三端 + 共享库 + 共享 mock 服务",
+  "keywords": [
+    "monorepo",
+    "pnpm",
+    "react",
+    "frontend"
+  ],
+  "homepage": "https://github.com/lyndon/monorepo#readme",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/lyndon/monorepo.git"
+  },
+  "license": "MIT",
+  "author": {
+    "name": "Lyndon",
+    "email": "wuxianzhi052@gmail.com"
+  },
+  "type": "module",
+  "packageManager": "pnpm@10.4.1",
+  "scripts": {
+    "build": "turbo run build",
+    "build:content": "pnpm --filter @monorepo/content-ops build",
+    "build:customer": "pnpm --filter @monorepo/customer build",
+    "build:merchant": "pnpm --filter @monorepo/merchant build",
+    "clean": "pnpm -r exec -- rm -rf dist node_modules",
+    "clean:install": "pnpm clean && pnpm install",
+    "dev:all": "concurrently -k -n mock,merchant,content,customer -c blue,green,magenta,cyan \"pnpm mock\" \"pnpm dev:merchant\" \"pnpm dev:content\" \"pnpm dev:customer\"",
+    "dev:content": "pnpm --filter @monorepo/content-ops dev",
+    "dev:customer": "pnpm --filter @monorepo/customer dev",
+    "dev:merchant": "pnpm --filter @monorepo/merchant dev",
+    "format": "prettier --write .",
+    "lint": "eslint .",
+    "lint:fix": "eslint . --fix",
+    "mock": "pnpm --filter @monorepo/mock-server dev",
+    "typecheck": "turbo run typecheck"
+  },
+  "devDependencies": {
+    "@eslint/js": "^9.28.0",
+    "concurrently": "^9.1.0",
+    "eslint": "^9.28.0",
+    "eslint-plugin-react-hooks": "^5.1.0",
+    "eslint-plugin-react-refresh": "^0.4.16",
+    "prettier": "^3.4.2",
+    "turbo": "^2.3.3",
+    "typescript": "^5.7.2",
+    "typescript-eslint": "^8.18.0"
+  },
+  "engines": {
+    "node": ">=20.x",
+    "pnpm": ">=9.5"
+  }
+}

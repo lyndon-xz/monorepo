@@ -1,0 +1,24 @@
+{
+  "name": "@monorepo/mock-server",
+  "version": "1.0.0",
+  "private": true,
+  "description": "共享 mock API 服务：复用 shared 的 msw handlers，供三端联调（:3000）",
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/server.ts",
+    "start": "tsx src/server.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@monorepo/shared": "workspace:*",
+    "@mswjs/http-middleware": "catalog:",
+    "express": "catalog:",
+    "msw": "catalog:"
+  },
+  "devDependencies": {
+    "@types/express": "catalog:",
+    "@types/node": "^22.15.29",
+    "tsx": "catalog:",
+    "typescript": "^5.7.2"
+  }
+}
